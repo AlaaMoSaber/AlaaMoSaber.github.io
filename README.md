@@ -5,7 +5,7 @@ No coding experience needed. No build tools. No accounts required to try it.
 
 You change one file — **`config.js`** — and the whole site updates.
 
-![Screenshot of the portfolio template — replace with your own](assets/img/og-image.svg)
+![Screenshot of the portfolio template](docs/screenshot.jpg)
 
 > **🔴 Live demo:** https://christian-y-wu.github.io/portfolio-starter-kit/
 >

@@ -703,6 +703,7 @@ textarea:focus-visible, [tabindex]:focus-visible {
   font-weight: 600; font-size: 0.88rem; color: var(--on-accent); background: var(--accent);
   box-shadow: var(--shadow-sm);
 }
+.guide a.guide__community { color: var(--on-accent); }  /* beats ".guide a" */
 .guide__community:hover { filter: brightness(1.06); box-shadow: var(--shadow-md); }
 .guide__foot { margin-top: 0.9rem; font-size: 0.85rem; color: var(--muted); }
 
