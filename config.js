@@ -110,8 +110,8 @@ const SITE = {
     statusText: "Available for new opportunities",  // 👉 EDIT — e.g. "Based in your city" or "Open to freelance"
     statusOpen: true,                  // true = green dot, false = grey dot
     eyebrow: "Hi, my name is",         // the small line above your name
-    name: "Alex Doe",                  // 👉 EDIT — your full name
-    nameHighlight: "Doe",              // part of your name to underline in the accent colour ("" for none)
+    name: "Alaa Saber",                  // 👉 EDIT — your full name
+    nameHighlight: "Saber",              // part of your name to underline in the accent colour ("" for none)
     tagline:                           // 👉 EDIT — one or two sentences about you
        "I develop custom tools and automation solutions using Revit API, C#, DynamoI . I love creating things, learning new skills, and sharing the work I'm proud of. Have a look around.",
     typewriter: false,                 // OPTIONAL typing animation on the name (off under reduced-motion)
@@ -128,7 +128,7 @@ const SITE = {
     // icon names: user · briefcase · graduation · wrench · folder · pen · map-pin · mail
     glanceTitle: "At a glance",
     glance: [
-      { icon: "map-pin",   label: "Based in",   value: "Your City",   href: "#about" },      // 👉 EDIT
+      { icon: "map-pin",   label: "Based in",   value: "Alexandria",   href: "#about" },      // 👉 EDIT
       { icon: "user",      label: "About",      value: "Who I am",    href: "#about" },      // 👉 EDIT
       { icon: "briefcase", label: "Experience", value: "My journey",  href: "#experience" }, // 👉 EDIT
       { icon: "folder",    label: "Projects",   value: "See my work", href: "#projects" },   // 👉 EDIT
@@ -186,8 +186,8 @@ paragraphs: [
     // Optional quick facts. Delete a line to hide it, or set quickFacts: [] to hide all.
     quickFacts: [
       { label: "Location",  value: "Alexandria, Egypt" },  // 👉 EDIT
-      { label: "Pronouns",  value: "She/Her" },           // 👉 EDIT (or delete this line)
-      { label: "Languages", value: "English" },             // 👉 EDIT
+      { label: "Pronouns",  value: "She / Her" },           // 👉 EDIT (or delete this line)
+      { label: "Languages", value: "Arabic / English" },             // 👉 EDIT
       { label: "Email",     value: "alaasaber931@gmail.com" },   // 👉 EDIT
     ],
   },
@@ -265,7 +265,7 @@ paragraphs: [
       {
         title: "BIM Architect",
         org: "ArchiUs",
-        dates: "2023 — 2026",
+        dates: "2023 — 2024",
         logo: "",
         bullets: [
           "Developed BIM models for timber construction projects in the United States, working on project-specific modeling requirements.",
@@ -278,7 +278,7 @@ paragraphs: [
      {
      title: "Interior Design & Shop Drawing Specialist",
      org: "IKON",
-     dates: "2021 — 2022",
+     dates: "2021 — 2023",
      logo: "",
      bullets:[
        "Worked on interior design projects, developing design concepts and layouts based on project requirements.",
