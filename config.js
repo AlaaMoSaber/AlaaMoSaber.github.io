@@ -85,8 +85,8 @@ const SITE = {
      Fill these in once your site is online. The url is the address
      people will visit (you get it from GitHub Pages — see the README). */
   site: {
-    url: "https://christian-y-wu.github.io/portfolio-starter-kit/",   // 👉 EDIT — your live web address
-    title: "Alex Doe — Personal Portfolio",              // 👉 EDIT — shows in the browser tab & Google
+    url: "https://alaamosaber.github.io/",   // 👉 EDIT — your live web address
+    title: "Alaa Saber | BIM Developer/Architect Portfolio😉",              // 👉 EDIT — shows in the browser tab & Google
     description:                                          // 👉 EDIT — 1 sentence Google shows under your title
       "Welcome to my personal portfolio — my projects, my story, and how to get in touch.",
     ogImage: "assets/img/og-image.svg",   // 👉 EDIT — the picture shown when your link is shared (1200×630)
@@ -97,7 +97,7 @@ const SITE = {
      ===== NAVBAR  (the bar pinned to the top) ========================
      =================================================================== */
   nav: {
-    brand: "Alex Doe",       // 👉 EDIT — your name or logo text (top-left)
+    brand: "Alaa Saber",       // 👉 EDIT — your name or logo text (top-left)
     showThemeToggle: true,   // the light/dark switch
     showDotRail: true,       // the little dots on the right that show which section you're in (set false to hide)
     commandPalette: true,    // the quick search (press Ctrl/⌘ + K or "/") — jump anywhere, switch theme, copy email
@@ -113,7 +113,7 @@ const SITE = {
     name: "Alex Doe",                  // 👉 EDIT — your full name
     nameHighlight: "Doe",              // part of your name to underline in the accent colour ("" for none)
     tagline:                           // 👉 EDIT — one or two sentences about you
-      "Welcome to my corner of the web. I love creating things, learning new skills, and sharing the work I'm proud of. Have a look around.",
+       "I develop custom tools and automation solutions using Revit API, C#, DynamoI . I love creating things, learning new skills, and sharing the work I'm proud of. Have a look around.",
     typewriter: false,                 // OPTIONAL typing animation on the name (off under reduced-motion)
 
     // The two buttons under your tagline. The "href" jumps to a section.
@@ -163,21 +163,32 @@ const SITE = {
   about: {
     intro: "A little about me",                 // the short line under the section title
     photo: "assets/img/portrait.svg",           // 👉 EDIT — your photo (square works best, ~600×600)
-    photoAlt: "A photo of Alex Doe",            // 👉 EDIT — describe the photo (for screen readers)
+    photoAlt: "Alaa Saber - BIM Developer",            // 👉 EDIT — describe the photo (for screen readers)
     // Each item in this list becomes a paragraph. Write a few genuine
     // sentences about yourself. Add or remove paragraphs freely.
-    paragraphs: [
-      "Hi, I'm Alex! I'm a curious person who loves learning new things, working on creative projects, and spending time with good people.",
-      "I care about doing thoughtful work and leaving things a little better than I found them. Away from the desk you'll usually find me reading, outdoors, or planning a small adventure.",
-      "This is my little corner of the internet — thanks for stopping by.",
-    ],
-    interests: ["Learning", "Travel", "Photography", "Music", "Reading", "Volunteering"], // 👉 EDIT — your tag chips
+paragraphs: [
+        "I'm Alaa Saber, a BIM Developer focused on developing custom tools and automation solutions for Autodesk Revit.",
+      
+        "My work involves Revit API, C#, Dynamo, with a focus on simplifying complex workflows, automating repetitive tasks, and improving productivity in BIM projects.",
+      
+        "I enjoy turning real-world engineering challenges into practical software solutions, building tools that make BIM workflows smarter, faster, and more efficient."
+      ],
+   interests: [
+        "BIM Automation",
+        "Revit API",
+        "C#",
+        "Dynamo",
+        "WPF",
+        ".NET",
+        "Software Development",
+        "Game Development"
+      ], // 👉 EDIT — your tag chips
     // Optional quick facts. Delete a line to hide it, or set quickFacts: [] to hide all.
     quickFacts: [
-      { label: "Location",  value: "Your City, Country" },  // 👉 EDIT
-      { label: "Pronouns",  value: "they/them" },           // 👉 EDIT (or delete this line)
+      { label: "Location",  value: "Alexandria, Egypt" },  // 👉 EDIT
+      { label: "Pronouns",  value: "She/Her" },           // 👉 EDIT (or delete this line)
       { label: "Languages", value: "English" },             // 👉 EDIT
-      { label: "Email",     value: "hello@example.com" },   // 👉 EDIT
+      { label: "Email",     value: "alaasaber931@gmail.com" },   // 👉 EDIT
     ],
   },
 
@@ -223,37 +234,61 @@ const SITE = {
        logo   · OPTIONAL small image path, or "" for none
        bullets· 1–3 short lines about what you did (a list) */
   experience: {
-    intro: "Where I've spent my time",
+    intro: "My professional journey",
     items: [
       {
-        title: "Project Coordinator",                 // 👉 EDIT
-        org: "Evergreen Studio",                      // 👉 EDIT
-        dates: "2022 — Present",                      // 👉 EDIT
+        title: "BIM Architect & R&D Team Member",                 // 👉 EDIT
+        org: "ARQEN",                      // 👉 EDIT
+        dates: "2026 — Present",                      // 👉 EDIT
         logo: "",
         bullets: [
-          "Helped plan and run projects from first idea to finished result.",
-          "Brought a calmer, simpler way of working to a busy team.",
-          "Grew the community around what we do.",
-        ],
+        "Execute BIM modeling tasks and develop coordinated Revit models in accordance with project requirements and standards.",
+      
+        "Contribute to the R&D team by developing and maintaining customized Revit project templates and parametric families.",
+      
+        "Research, develop, and test custom Revit add-ins and plugins to automate workflows and improve BIM productivity."
+      ],
       },
       {
-        title: "Team Member",
-        org: "Northwind Co.",
-        dates: "2020 — 2022",
+        title: "BIM Developer",
+        org: "ArchiUs",
+        dates: "2024 — 2026",
         logo: "",
-        bullets: [
-          "Supported the team across a bit of everything.",
-          "Learned to work closely with people in lots of different roles.",
-        ],
+        bullets:[
+        "Worked full-time on the development of the company's custom Revit add-in, building tools to automate and streamline BIM workflows.",
+      
+        "Developed and enhanced plugin features using C# and the Autodesk Revit API to address project-specific requirements and improve team productivity.",
+      
+        "Contributed to the development of custom automation solutions, translating practical BIM challenges into efficient software features."
+      ],
       },
       {
-        title: "Volunteer",
-        org: "Local Community Group",
-        dates: "2019 — 2020",
+        title: "BIM Architect",
+        org: "ArchiUs",
+        dates: "2023 — 2026",
         logo: "",
         bullets: [
-          "Organised events and lent a hand wherever it was needed.",
+          "Developed BIM models for timber construction projects in the United States, working on project-specific modeling requirements.",
+      
+          "Worked on BIM modeling for projects across the Gulf region, adapting models to different project requirements and standards.",
+      
+          "Contributed to the development and delivery of accurate Revit models across a variety of architectural projects."
         ],
+      },
+     {
+     title: "Interior Design & Shop Drawing Specialist",
+     org: "IKON",
+     dates: "2021 — 2022",
+     logo: "",
+     bullets:[
+       "Worked on interior design projects, developing design concepts and layouts based on project requirements.",
+   
+       "Prepared detailed interior fit-out shop drawings based on approved design concepts and layouts.",
+   
+       "Translated approved designs into technical drawings, detailing dimensions, materials, finishes, and execution requirements.",
+   
+       "Coordinated design details to ensure accurate implementation and consistency between approved designs and construction drawings."
+     ],
       },
     ],
   },
@@ -261,40 +296,100 @@ const SITE = {
   /* ===================================================================
      ===== EDUCATION  (same timeline pattern, simpler) ================
      =================================================================== */
-  education: {
-    intro: "Where I studied",
-    items: [
+education: {
+  intro: "Academic Background & Professional Certifications",
+  items: [
+         {
+      title: "Bachelor of Fine Arts - Architecture Department ",
+      org: "Faculty of Fine Arts, Alexandria University",
+      dates: "2020",
+      logo: "",
+      bullets: [
+        "Graduated with Very Good grade 🥳."
+      ],
+    },
       {
-        title: "Bachelor's Degree",         // 👉 EDIT
-        org: "City University",             // 👉 EDIT
-        dates: "2015 — 2019",               // 👉 EDIT
-        logo: "",
-        bullets: ["Studied a subject I loved and made friends for life."],
-      },
-      {
-        title: "Online Certificate",
-        org: "An Online Academy",
-        dates: "2021",
-        logo: "",
-        bullets: [],
-      },
-    ],
-  },
+      title: "Autodesk Professional Certification",
+      org: "Autodesk",
+      dates: "Certified",
+      logo: "",
+      bullets: [
+        "Professional certification."
+      ],
+    },
+    {
+      title: "Programming for Engineers Diploma",
+      org: "KAITECH",
+      dates: "Completed",
+      logo: "",
+      bullets: [
+        "Professional programming training focused on applying software development concepts to engineering applications."
+      ],
+    },
+
+    {
+      title: "BIM Application Development Diploma",
+      org: "KAITECH",
+      dates: "In Progress",
+      logo: "",
+      bullets: [
+        "Currently studying BIM Application Development, focusing on developing software solutions and automation tools for BIM workflows."
+      ],
+    },
+  ],
+},
 
   /* ===================================================================
      ===== SKILLS / TOOLKIT  (grouped tags) ===========================
      ===================================================================
      Group your skills however makes sense for YOU. Rename the groups,
      add your own. Each group has a "name" and a list of "items". */
-  skills: {
-    intro: "What I bring to the table",
-    groups: [
-      { name: "Strengths", items: ["Communication", "Teamwork", "Problem-solving", "Organisation"] }, // 👉 EDIT
-      { name: "Tools",     items: ["Office suite", "Email & calendars", "Notion", "Canva"] },          // 👉 EDIT
-      { name: "Languages", items: ["English", "Spanish"] },                                            // 👉 EDIT
-      { name: "Interests", items: ["Design", "Writing", "Photography"] },                              // 👉 EDIT
-    ],
-  },
+skills: {
+  intro: "Technical Skills & Core Competencies",
+  groups: [
+    {
+      name: "BIM & Revit Development",
+      items: [
+        "Autodesk Revit",
+        "Revit API",
+        "Dynamo",
+        "BIM Modeling",
+        "Revit Add-in Development",
+        "Parametric Families",
+      ]
+    },
+    {
+      name: "Programming & Software Development",
+      items: [
+        "C#",
+        "WPF",
+        "MVVM",
+        "Python",
+        "Java",
+        "Spring Boot"
+      ]
+    },
+    {
+      name: "Design & Visualization",
+      items: [
+        "AutoCAD",
+        "3ds Max",
+        "Adobe Photoshop",
+        "Interior Design",
+        "Shop Drawings"
+      ]
+    },
+    {
+      name: "Professional Skills",
+      items: [
+        "Problem Solving",
+        "Technical Documentation",
+        "Workflow Optimization",
+        "Team Collaboration"
+      ]
+    }
+  ],
+},
 
   /* ===================================================================
      ===== PROJECTS  (your work — the star of the show) ===============
@@ -307,51 +402,108 @@ const SITE = {
        tags  · a few short labels (skills, topics — your call)
        links · buttons on the card. Set a url to "" to hide that button.
                type can be "demo", "source", or any label you like. */
-  projects: {
-    // Clickable tag filters above your projects. They're built AUTOMATICALLY
-    // from the tags you use below (no list to maintain). They only appear
-    // when you have a few different tags — set to false to hide them.
-    filters: true,
-    intro: "A few things I've worked on",
-    items: [
-      {
-        featured: true,
-        title: "Community Recipe Book",                               // 👉 EDIT
-        description:                                                  // 👉 EDIT
-          "A collaborative cookbook bringing together favourite recipes from friends and neighbours. I gathered the contributions and designed the layout — my proudest little side project.",
-        image: "assets/img/project-1.svg",                           // 👉 EDIT — 1200×750 works well
-        tags: ["Design", "Community", "Writing"],                    // 👉 EDIT
-        links: [
-          { type: "demo",   label: "Take a look", url: "https://example.com" },             // 👉 EDIT
-          { type: "source", label: "Details",     url: "https://example.com" },             // 👉 EDIT
-        ],
-      },
-      {
-        featured: false,
-        title: "Personal Blog",
-        description:
-          "A small blog where I write about what I'm learning. A nice way to keep track of ideas and share them with others.",
-        image: "assets/img/project-2.svg",
-        tags: ["Writing", "Web"],
-        links: [
-          { type: "demo",   label: "Read it", url: "https://example.com" },
-          { type: "source", label: "Source",  url: "" },   // empty url = button hidden
-        ],
-      },
-      {
-        featured: false,
-        title: "Photography Series",
-        description:
-          "A year-long personal project documenting my city, one photo a week. It taught me patience and a good eye for light.",
-        image: "assets/img/project-3.svg",
-        tags: ["Photography", "Personal"],
-        links: [
-          { type: "demo",   label: "View gallery", url: "https://example.com" },
-          { type: "source", label: "Source",       url: "" },
-        ],
-      },
-    ],
-  },
+ 
+projects: {
+  filters: true,
+  intro: "Selected BIM Development Projects",
+
+  items: [
+    {
+      featured: true,
+      title: "Review Wizard",
+      description:
+        "A comprehensive Revit project review system developed to automate project QC based on company-specific guidelines. It includes multiple checklist-based review tools and validation features. The system also integrates a Java backend with PostgreSQL for storing user-submitted data and a Vaadin web interface for displaying the stored information.",
+
+      image: "",
+
+      tags: [
+        "Revit API",
+        "C#",
+        "BIM QA/QC",
+        "Java",
+        "PostgreSQL",
+        "Vaadin"
+      ],
+
+      links: [],
+    },
+
+    {
+      featured: false,
+      title: "LLM Integration for Revit",
+      description:
+        "An AI-powered Revit add-in that integrates Large Language Models (LLMs) into Revit through a dedicated plugin. The architecture avoids direct AI access to the Revit environment and does not rely on MCP, prioritizing privacy and controlled interaction.",
+
+      image: "",
+
+      tags: [
+        "Revit API",
+        "C#",
+        "LLM Integration",
+        "AI",
+        "Privacy-Focused Architecture"
+      ],
+
+      links: [],
+    },
+
+    {
+      featured: false,
+      title: "Auto Exterior Dimensions",
+      description:
+        "A Revit automation tool designed to generate exterior building dimensions automatically, reducing repetitive manual work and improving documentation efficiency.",
+
+      image: "",
+
+      tags: [
+        "Revit API",
+        "C#",
+        "Dimension Automation",
+        "BIM Automation"
+      ],
+
+      links: [],
+    },
+
+    {
+      featured: false,
+      title: "Room Finishing Automation",
+      description:
+        "A Revit automation tool designed to automate room finishing operations, including floor finishes, wall finishes, and flat ceiling finishes.",
+
+      image: "",
+
+      tags: [
+        "Revit API",
+        "C#",
+        "Floor Finishes",
+        "Wall Finishes",
+        "Ceiling Finishes"
+      ],
+
+      links: [],
+    },
+
+    {
+      featured: false,
+      title: "Level Fixer",
+      description:
+        "A Revit utility that changes the associated level of an element while preserving its actual physical position in the model.",
+
+      image: "",
+
+      tags: [
+        "Revit API",
+        "C#",
+        "Level Management",
+        "BIM Automation"
+      ],
+
+      links: [],
+    },
+  ],
+},
+
 
   /* ===================================================================
      ===== GALLERY  (a photo grid) — safe to delete ===================
