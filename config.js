@@ -627,3 +627,50 @@ projects: {
 
 /* Make the config available to the page. (Leave this line alone.) */
 window.SITE = SITE;
+/* ===== فيديوهات المشاريع: حطي لينك YouTube بين علامتين التنصيص ===== */
+const VIDEOS = {
+  "Review Wizard": "",
+  "LLM Integration for Revit": "",
+  "Auto Exterior Dimensions": "",
+  "Room Finishing Automation": "",
+  "Level Fixer": "",
+};
+
+
+document.addEventListener("DOMContentLoaded", function () {
+  const style = document.createElement("style");
+  style.textContent =
+    ".project{cursor:pointer}" +
+    ".video-box{margin:auto;width:min(900px,92vw);border:0;border-radius:12px;padding:12px;background:#111;color:#fff}" +
+    ".video-box::backdrop{background:rgba(0,0,0,.75)}" +
+    ".video-box iframe{width:100%;aspect-ratio:16/9;border:0}" +
+    ".video-box button{cursor:pointer;margin-bottom:8px;padding:4px 12px}" +
+    ".video-box p{text-align:center;padding:3rem 0}";
+  document.head.appendChild(style);
+
+  const box = document.createElement("dialog");
+  box.className = "video-box";
+  document.body.appendChild(box);
+
+  function openVideo(title) {
+    const found = (VIDEOS[title] || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+    box.innerHTML = "<button type='button'>✕ Close</button>" + (found
+      ? "<iframe src='https://www.youtube.com/embed/" + found[1] + "?autoplay=1' allow='autoplay; fullscreen' allowfullscreen></iframe>"
+      : "<p>Video coming soon 🎬</p>");
+    box.querySelector("button").onclick = function () { box.close(); };
+    box.showModal();
+  }
+
+  box.addEventListener("close", function () { box.innerHTML = ""; });
+
+  document.querySelectorAll(".project").forEach(function (card) {
+    const title = card.querySelector(".project__title").textContent;
+    card.tabIndex = 0;
+    card.addEventListener("click", function (e) {
+      if (!e.target.closest("a")) openVideo(title);
+    });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") openVideo(title);
+    });
+  });
+});
