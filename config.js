@@ -674,3 +674,82 @@ document.addEventListener("DOMContentLoaded", function () {
     });
   });
 });
+/* ===================== مشاريعي: عدلي هنا بس ===================== */
+const PORTFOLIO = [
+  {
+    id: "bim-projects", nav: "BIM Projects",
+    projects: [
+      {
+        title: "Project Name",
+        cover: "assets/img/placeholder.svg",   // صورة الكارت
+        details: `اكتبي تفاصيل المشروع هنا.
+وممكن تكتبي على كذا سطر.`,
+        images: ["assets/img/placeholder.svg", "assets/img/placeholder.svg"],
+      },
+    ],
+  },
+  {
+    id: "revit-families", nav: "Revit Families",
+    projects: [
+      { title: "Family Name", cover: "assets/img/placeholder.svg", details: `التفاصيل`, images: ["assets/img/placeholder.svg"] },
+    ],
+  },
+  {
+    id: "interior-designs", nav: "Interior Designs",
+    projects: [
+      { title: "Design Name", cover: "assets/img/placeholder.svg", details: `التفاصيل`, images: ["assets/img/placeholder.svg"] },
+    ],
+  },
+];
+
+/* ===================== من هنا لتحت متغيريش حاجة ===================== */
+(function () {
+  // يشيل الجاليري ويحط السكشنز الجديدة مكانه
+  let at = SITE.sections.findIndex(s => s.id === "gallery");
+  if (at > -1) SITE.sections.splice(at, 1);
+  else at = SITE.sections.findIndex(s => s.id === "contact");
+
+  PORTFOLIO.forEach((group, g) => {
+    SITE.sections.splice(at + g, 0, { id: group.id, nav: group.nav, show: true });
+    SITE[group.id] = {
+      html: '<div class="pf-grid">' + group.projects.map((p, i) =>
+        `<button type="button" class="pf-card" data-g="${g}" data-i="${i}">
+           <img src="${p.cover}" alt=""><span>${p.title}</span>
+         </button>`).join("") + "</div>",
+    };
+  });
+
+  const style = document.createElement("style");
+  style.textContent = `
+    .pf-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+    .pf-card{padding:0;border:1px solid #8884;border-radius:12px;overflow:hidden;background:none;color:inherit;font:inherit;cursor:pointer}
+    .pf-card img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+    .pf-card span{display:block;padding:12px;font-weight:600}
+    .pf-page{box-sizing:border-box;width:100%;height:100%;max-width:100%;max-height:100%;margin:0;border:0;padding:24px}
+    .pf-inner{max-width:900px;margin:auto}
+    .pf-inner p{white-space:pre-line}
+    .pf-inner img{display:block;width:100%;margin-top:16px;border-radius:12px}
+    .pf-back{cursor:pointer;padding:8px 16px}`;
+  document.head.appendChild(style);
+
+  // صفحة المشروع
+  document.addEventListener("click", e => {
+    const card = e.target.closest(".pf-card");
+    if (!card) return;
+    const p = PORTFOLIO[card.dataset.g].projects[card.dataset.i];
+    const page = document.createElement("dialog");
+    page.className = "pf-page";
+    const look = getComputedStyle(document.body);
+    page.style.background = look.backgroundColor;
+    page.style.color = look.color;
+    page.innerHTML = `<div class="pf-inner">
+      <button type="button" class="pf-back">← Back</button>
+      <h2>${p.title}</h2><p>${p.details}</p>
+      ${p.images.map(src => `<img src="${src}" alt="">`).join("")}
+    </div>`;
+    page.querySelector(".pf-back").onclick = () => page.close();
+    page.addEventListener("close", () => page.remove());
+    document.body.appendChild(page);
+    page.showModal();
+  });
+})();
