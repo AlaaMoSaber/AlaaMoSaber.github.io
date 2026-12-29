@@ -627,7 +627,9 @@ projects: {
 
 /* Make the config available to the page. (Leave this line alone.) */
 window.SITE = SITE;
-/* ===== فيديوهات المشاريع: حطي لينك YouTube بين علامتين التنصيص ===== */
+
+
+/* ===== 1) لينكات فيديوهات الـ plugins ===== */
 const VIDEOS = {
   "Review Wizard": "",
   "LLM Integration for Revit": "",
@@ -636,75 +638,29 @@ const VIDEOS = {
   "Level Fixer": "",
 };
 
+/* ===== 2) مشاريعك: عدلي الأسامي والتفاصيل والصور ===== */
+const PH = "assets/img/placeholder.svg";
 
-document.addEventListener("DOMContentLoaded", function () {
-  const style = document.createElement("style");
-  style.textContent =
-    ".project{cursor:pointer}" +
-    ".video-box{margin:auto;width:min(900px,92vw);border:0;border-radius:12px;padding:12px;background:#111;color:#fff}" +
-    ".video-box::backdrop{background:rgba(0,0,0,.75)}" +
-    ".video-box iframe{width:100%;aspect-ratio:16/9;border:0}" +
-    ".video-box button{cursor:pointer;margin-bottom:8px;padding:4px 12px}" +
-    ".video-box p{text-align:center;padding:3rem 0}";
-  document.head.appendChild(style);
-
-  const box = document.createElement("dialog");
-  box.className = "video-box";
-  document.body.appendChild(box);
-
-  function openVideo(title) {
-    const found = (VIDEOS[title] || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
-    box.innerHTML = "<button type='button'>✕ Close</button>" + (found
-      ? "<iframe src='https://www.youtube.com/embed/" + found[1] + "?autoplay=1' allow='autoplay; fullscreen' allowfullscreen></iframe>"
-      : "<p>Video coming soon 🎬</p>");
-    box.querySelector("button").onclick = function () { box.close(); };
-    box.showModal();
-  }
-
-  box.addEventListener("close", function () { box.innerHTML = ""; });
-
-  document.querySelectorAll(".project").forEach(function (card) {
-    const title = card.querySelector(".project__title").textContent;
-    card.tabIndex = 0;
-    card.addEventListener("click", function (e) {
-      if (!e.target.closest("a")) openVideo(title);
-    });
-    card.addEventListener("keydown", function (e) {
-      if (e.key === "Enter") openVideo(title);
-    });
-  });
-});
-/* ===================== مشاريعي: عدلي هنا بس ===================== */
 const PORTFOLIO = [
-  {
-    id: "bim-projects", nav: "BIM Projects",
-    projects: [
-      {
-        title: "Project Name",
-        cover: "assets/img/placeholder.svg",   // صورة الكارت
-        details: `اكتبي تفاصيل المشروع هنا.
-وممكن تكتبي على كذا سطر.`,
-        images: ["assets/img/placeholder.svg", "assets/img/placeholder.svg"],
-      },
-    ],
-  },
-  {
-    id: "revit-families", nav: "Revit Families",
-    projects: [
-      { title: "Family Name", cover: "assets/img/placeholder.svg", details: `التفاصيل`, images: ["assets/img/placeholder.svg"] },
-    ],
-  },
-  {
-    id: "interior-designs", nav: "Interior Designs",
-    projects: [
-      { title: "Design Name", cover: "assets/img/placeholder.svg", details: `التفاصيل`, images: ["assets/img/placeholder.svg"] },
-    ],
-  },
+  { id: "bim-projects", nav: "BIM Projects", projects: [
+    { title: "BIM Project 1", cover: PH, details: `التفاصيل`, images: [PH, PH, PH] },
+    { title: "BIM Project 2", cover: PH, details: `التفاصيل`, images: [PH, PH, PH] },
+    { title: "BIM Project 3", cover: PH, details: `التفاصيل`, images: [PH, PH, PH] },
+  ]},
+  { id: "revit-families", nav: "Revit Families", projects: [
+    { title: "Family 1", cover: PH, details: `التفاصيل`, images: [PH, PH, PH] },
+    { title: "Family 2", cover: PH, details: `التفاصيل`, images: [PH, PH, PH] },
+    { title: "Family 3", cover: PH, details: `التفاصيل`, images: [PH, PH, PH] },
+  ]},
+  { id: "interior-designs", nav: "Interior Designs", projects: [
+    { title: "Interior 1", cover: PH, details: `التفاصيل`, images: [PH, PH, PH] },
+    { title: "Interior 2", cover: PH, details: `التفاصيل`, images: [PH, PH, PH] },
+    { title: "Interior 3", cover: PH, details: `التفاصيل`, images: [PH, PH, PH] },
+  ]},
 ];
 
-/* ===================== من هنا لتحت متغيريش حاجة ===================== */
+/* ===== من هنا لتحت متغيريش حاجة ===== */
 (function () {
-  // يشيل الجاليري ويحط السكشنز الجديدة مكانه
   let at = SITE.sections.findIndex(s => s.id === "gallery");
   if (at > -1) SITE.sections.splice(at, 1);
   else at = SITE.sections.findIndex(s => s.id === "contact");
@@ -713,9 +669,8 @@ const PORTFOLIO = [
     SITE.sections.splice(at + g, 0, { id: group.id, nav: group.nav, show: true });
     SITE[group.id] = {
       html: '<div class="pf-grid">' + group.projects.map((p, i) =>
-        `<button type="button" class="pf-card" data-g="${g}" data-i="${i}">
-           <img src="${p.cover}" alt=""><span>${p.title}</span>
-         </button>`).join("") + "</div>",
+        `<button type="button" class="pf-card" data-g="${g}" data-i="${i}"><img src="${p.cover}" alt=""><span>${p.title}</span></button>`
+      ).join("") + "</div>",
     };
   });
 
@@ -729,27 +684,43 @@ const PORTFOLIO = [
     .pf-inner{max-width:900px;margin:auto}
     .pf-inner p{white-space:pre-line}
     .pf-inner img{display:block;width:100%;margin-top:16px;border-radius:12px}
-    .pf-back{cursor:pointer;padding:8px 16px}`;
+    .pf-back,.video-box button{cursor:pointer;padding:6px 14px}
+    .project{cursor:pointer}
+    .video-box{margin:auto;width:min(900px,92vw);border:0;border-radius:12px;padding:12px;background:#111;color:#fff;text-align:center}
+    .video-box::backdrop{background:#000c}
+    .video-box iframe{width:100%;aspect-ratio:16/9;border:0}`;
   document.head.appendChild(style);
 
-  // صفحة المشروع
+  function popup(className, html) {
+    const d = document.createElement("dialog");
+    d.className = className;
+    d.innerHTML = html;
+    d.querySelector("button").onclick = () => d.close();
+    d.addEventListener("close", () => d.remove());
+    document.body.appendChild(d);
+    d.showModal();
+    return d;
+  }
+
   document.addEventListener("click", e => {
     const card = e.target.closest(".pf-card");
-    if (!card) return;
-    const p = PORTFOLIO[card.dataset.g].projects[card.dataset.i];
-    const page = document.createElement("dialog");
-    page.className = "pf-page";
-    const look = getComputedStyle(document.body);
-    page.style.background = look.backgroundColor;
-    page.style.color = look.color;
-    page.innerHTML = `<div class="pf-inner">
-      <button type="button" class="pf-back">← Back</button>
-      <h2>${p.title}</h2><p>${p.details}</p>
-      ${p.images.map(src => `<img src="${src}" alt="">`).join("")}
-    </div>`;
-    page.querySelector(".pf-back").onclick = () => page.close();
-    page.addEventListener("close", () => page.remove());
-    document.body.appendChild(page);
-    page.showModal();
+    if (card) {
+      const p = PORTFOLIO[card.dataset.g].projects[card.dataset.i];
+      const d = popup("pf-page", `<div class="pf-inner"><button type="button" class="pf-back">← Back</button>
+        <h2>${p.title}</h2><p>${p.details}</p>
+        ${p.images.map(src => `<img src="${src}" alt="">`).join("")}</div>`);
+      const look = getComputedStyle(document.body);
+      d.style.background = look.backgroundColor;
+      d.style.color = look.color;
+      return;
+    }
+    const tool = e.target.closest(".project");
+    if (tool) {
+      const link = VIDEOS[tool.querySelector(".project__title").textContent] || "";
+      const id = link.match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([\w-]{11})/);
+      popup("video-box", "<button type='button'>✕ Close</button>" + (id
+        ? `<iframe src="https://www.youtube.com/embed/${id[1]}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`
+        : "<p>Video coming soon 🎬</p>"));
+    }
   });
 })();
